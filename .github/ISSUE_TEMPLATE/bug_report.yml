@@ -1,0 +1,86 @@
+name: Bug report
+description: Reporta un fallo reproducible de Aegis
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportar. Antes de continuar, busca issues duplicados y
+        comprueba que usas la última versión. No incluyas claves, tokens ni
+        datos personales.
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Navegador
+      options:
+        - Chrome
+        - Brave
+        - Edge
+        - Chromium
+        - Otro
+    validations:
+      required: true
+  - type: input
+    id: browser-version
+    attributes:
+      label: Versión del navegador
+      placeholder: "131.0.6778.86"
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Versión de Aegis
+      description: Aparece en manifest.json o en chrome://extensions.
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Sistema operativo
+      placeholder: "Windows 11, macOS 15, Ubuntu 24.04..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Abre ...
+        2. Pulsa ...
+        3. Observa ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamiento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamiento actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errores de consola o capturas
+      description: Pega errores relevantes o arrastra capturas. No incluyas secretos.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: He buscado issues duplicados.
+          required: true
+        - label: Estoy usando la última versión de Aegis.
+          required: true
+        - label: No he incluido claves, tokens ni datos personales.
+          required: true

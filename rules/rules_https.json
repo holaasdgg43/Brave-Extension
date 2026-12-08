@@ -1,0 +1,1 @@
+[{"id":1,"priority":1,"action":{"type":"upgradeScheme"},"condition":{"urlFilter":"http://*","resourceTypes":["main_frame","sub_frame"],"excludedRequestDomains":["localhost","localhost.localdomain","127.0.0.1","0.0.0.0"]}}]

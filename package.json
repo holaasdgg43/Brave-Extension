@@ -1,0 +1,37 @@
+{
+  "name": "aegis",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Extensión Manifest V3 que bloquea anuncios, rastreadores, banners de cookies y paywalls, con protección de huella digital, HTTPS automático y limpieza de parámetros de seguimiento.",
+  "license": "GPL-3.0-only",
+  "author": {
+    "name": "holaasdgg43",
+    "url": "https://github.com/holaasdgg43"
+  },
+  "homepage": "https://github.com/holaasdgg43/Brave-Extension#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/holaasdgg43/Brave-Extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/holaasdgg43/Brave-Extension/issues"
+  },
+  "keywords": [
+    "adblock",
+    "privacy",
+    "manifest-v3",
+    "browser-extension",
+    "paywall",
+    "anti-fingerprinting",
+    "chrome-extension"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "validate": "node tools/validate.mjs",
+    "test": "node tools/validate.mjs",
+    "icons": "node tools/icons.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

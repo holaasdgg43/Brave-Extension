@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Política de seguridad
+    url: https://github.com/holaasdgg43/Brave-Extension/security/policy
+    about: No publiques vulnerabilidades explotables en un issue.
+  - name: Guía para contribuir
+    url: https://github.com/holaasdgg43/Brave-Extension/blob/main/CONTRIBUTING.md
+    about: Cómo reportar, proponer cambios y enviar pull requests.

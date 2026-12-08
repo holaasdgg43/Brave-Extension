@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aegis</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#bgGrad)"/>
+          <path d="M16 5.5 25 9v7.6c0 5.2-3.6 8.6-9 10.4-5.4-1.8-9-5.2-9-10.4V9l9-3.5Z" fill="#f8fafc"/>
+          <path d="m11.6 15.4 3 3 5.9-6.1" fill="none" stroke="#0e7490" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Aegis</span>
+      </div>
+      <button id="settings" class="icon-button" title="Ajustes" aria-label="Abrir ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+    </header>
+
+    <section class="hero">
+      <button id="master" class="shield-toggle" aria-pressed="true" title="Activar o desactivar en este sitio">
+        <span class="shield-glow"></span>
+        <svg class="shield-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 6 55 14.5v15.9C55 42.8 45.7 51.3 32 56 18.3 51.3 9 42.8 9 30.4V14.5L32 6Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+          <path class="check" d="m21.5 30.5 7.2 7.2L43 23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <h1 id="site">Cargando…</h1>
+      <p id="status" class="status">Comprobando protecciones…</p>
+      <p id="note" class="note" hidden></p>
+    </section>
+
+    <section class="stats" aria-label="Estadísticas de este sitio">
+      <div class="stat">
+        <span class="stat-value" id="blocked">0</span>
+        <span class="stat-label">bloqueados</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="trackers">0</span>
+        <span class="stat-label">rastreadores</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="time">0 s</span>
+        <span class="stat-label">ahorrados</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="data">0 KB</span>
+        <span class="stat-label">de datos</span>
+      </div>
+    </section>
+
+    <section class="rows" id="rows" aria-label="Protecciones por sitio"></section>
+
+    <footer>
+      <span class="hint">Toca el escudo para activar o desactivar todo el sitio.</span>
+      <button id="advanced" class="link-button">Ajustes avanzados</button>
+    </footer>
+  </div>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

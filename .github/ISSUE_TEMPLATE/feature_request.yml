@@ -1,0 +1,61 @@
+name: Feature request
+description: Propón una mejora o una nueva función para Aegis
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe el problema antes de la solución. Si la propuesta afecta a
+        licencias de terceros, rendimiento o privacidad, indícalo.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Bloqueo de red
+        - Filtrado cosmético
+        - Paywalls
+        - Anti-fingerprinting
+        - HTTPS y limpieza de URLs
+        - Interfaz (popup/options)
+        - Build y CI
+        - Documentación
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que resuelve
+      description: ¿Qué situación actual es incómoda o está rota?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solución propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto adicional
+      description: Enlaces, capturas o ejemplos de sitios afectados.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Comprobaciones
+      options:
+        - label: He buscado issues y pull requests similares.
+          required: true
+        - label: La propuesta no incluye telemetría ni servidores propios.
+          required: true

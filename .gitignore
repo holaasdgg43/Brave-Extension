@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+
+# Caché del build (fuera de la extensión, pero por si acaso)
+.aegis-cache/
+
+# Metadatos generados por Chrome al cargar la extensión
+_metadata/
+
+# Empaquetados y artefactos
+dist/
+*.zip
+*.rar
+*.7z
+*.crx
+*.pem
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

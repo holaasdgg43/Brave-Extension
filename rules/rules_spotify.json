@@ -1,0 +1,1 @@
+[{"id":1,"priority":500,"action":{"type":"redirect","redirect":{"extensionPath":"/assets/noop-1s.mp4"}},"condition":{"urlFilter":"||scdn.co/mp3/","resourceTypes":["media"],"initiatorDomains":["open.spotify.com"]}}]

@@ -1,0 +1,96 @@
+{
+  "manifest_version": 3,
+  "name": "Aegis",
+  "version": "1.0.1",
+  "description": "Anuncios, rastreadores, banners de cookies y paywalls bloqueados. Protección de huella digital y HTTPS automático.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "action": {
+    "default_title": "Aegis",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "declarativeNetRequestWithHostAccess",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "ads", "enabled": true, "path": "rules/rules_ads.json" },
+      { "id": "spotify", "enabled": true, "path": "rules/rules_spotify.json" },
+      { "id": "privacy", "enabled": true, "path": "rules/rules_privacy.json" },
+      { "id": "allow", "enabled": true, "path": "rules/rules_allow.json" },
+      { "id": "cookie", "enabled": true, "path": "rules/rules_cookie.json" },
+      { "id": "cookies3p", "enabled": true, "path": "rules/rules_cookies3p.json" },
+      { "id": "paywall", "enabled": true, "path": "rules/rules_paywall.json" },
+      { "id": "params", "enabled": true, "path": "rules/rules_params.json" },
+      { "id": "https", "enabled": true, "path": "rules/rules_https.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/cosmetic.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/scriptlets-data.js", "content/scriptlets.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/gm-bridge.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content/youtube.js"],
+      "css": ["content/youtube.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "data/cosmetic-domains.json",
+        "data/cosmetic-cookies.json",
+        "data/cosmetic-paywall.json",
+        "content/cosmetic-generic.css",
+        "content/cosmetic-cookies.css",
+        "content/cosmetic-paywall.css",
+        "assets/noop-1s.mp4"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
